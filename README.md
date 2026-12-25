@@ -1,12 +1,12 @@
-# PLAYVERSE
+# RIFTARC
 
 직접 만든 게임 모음. 아이콘을 누르면 게임으로 이동합니다.
 
-https://jaycestart.github.io/playverse/
+https://jaycestart.github.io/riftarc/
 
 ## 통합 계정 (`account.js`)
 
-포털과 모든 게임이 `/playverse/account.js` 하나를 함께 쓴다. 고치면 모든 게임이 함께 바뀐다. 계정은 Firebase 프로젝트 `mirinae-raid` 에 있다. Matevio 는 별도 계정이다.
+포털과 모든 게임이 `/riftarc/account.js` 하나를 함께 쓴다. 고치면 모든 게임이 함께 바뀐다. 계정은 Firebase 프로젝트 `mirinae-raid` 에 있다. Matevio 는 별도 계정이다.
 
 - `PV.user` 지금 로그인한 사람 `{uid,id}` 또는 `null`, `PV.on((user,이유,전 사람)=>…)` 로그인·로그아웃 알림
 - `PV.open()` 로그인 창(로그인했으면 내 계정 창), `PV.pillWhen(()=>메뉴 화면인가)` 구석 로그인 단추
