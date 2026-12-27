@@ -75,16 +75,20 @@ function flush(){if(fly)return fly.then(()=>{if(has(get().p))return flush()});if
     L=get();if(L.uid!==u.uid)return;L.b=r.snapshot.val()||{};L.f=undefined;put(L);fire();pub(u,db).catch(()=>{})}).finally(()=>{fly=null})}
 const clean=o=>JSON.parse(JSON.stringify(o));
 // 남에게 보이는 것: 서버 규칙이 한 번에 오를 수 있는 양과 간격을 막는다
-let lastPub=0,pubT=0;
+let lastPub=0,pubT=0,pubN=0;
+// 다른 화면에서 방금 올렸으면 서버가 거절하므로, 조금 뒤에 다시 올린다
+const again1=(u,db,ms)=>{if(!pubT&&pubN<4){pubN++;pubT=setTimeout(()=>{pubT=0;lastPub=0;pub(u,db).catch(()=>{})},ms)}};
 async function pub(u,db){if(pubOff)return;const w=lastPub+22e3-Date.now();if(w>0){if(!pubT)pubT=setTimeout(()=>{pubT=0;pub(u,db).catch(()=>{})},w);return}lastPub=Date.now();if(PV.user!==u)return;
   const S=view(),TS=firebase.database.ServerValue.TIMESTAMP,no=e=>/permission/i.test(String(e.code)+e.message);let cur;
   try{cur=(await lim(db.ref('arc/'+u.uid).once('value'),9000)).val()}catch(e){if(no(e))pubOff=true;return}
+  const age=cur?PV.now()-(cur.t||0):1e9;
   const G=Object.values(S.g),xp=Math.min(S.xp,cur?(cur.xp||0)+600:3000),lv=level(xp).l;
-  if(!cur||xp!==cur.xp||Object.keys(S.a).length!==cur.ac)try{await db.ref('arc/'+u.uid).update({id:u.id,xp,ac:Object.keys(S.a).length,n:Math.round(G.reduce((t,x)=>t+(x.n||0),0)),m:Math.round(G.reduce((t,x)=>t+(x.m||0),0)),t:TS})}catch(e){if(!cur&&no(e))pubOff=true;return}
+  if(!cur||xp!==cur.xp||Object.keys(S.a).length!==cur.ac){if(age<21e3){again1(u,db,Math.min(23e3,Math.max(2e3,22e3-age)));return}try{await db.ref('arc/'+u.uid).update({id:u.id,xp,ac:Object.keys(S.a).length,n:Math.round(G.reduce((t,x)=>t+(x.n||0),0)),m:Math.round(G.reduce((t,x)=>t+(x.m||0),0)),t:TS})}catch(e){if(!cur&&no(e))pubOff=true;else again1(u,db,22e3);return}}
+  let again=false;
   const put1=async(p,g,k,v)=>{v=Math.round(v);if(!(v>0))return;const key='arc-r:'+p+g,sig=[u.uid,k,v].join();if(localStorage.getItem(key)===sig)return;const r=db.ref(`rank/${p}/${g}/${u.uid}`);
-    try{const c=(await r.once('value')).val(),same=c&&c.k===k;if(same&&c.v>=v){localStorage.setItem(key,sig);return}const o=sumOf(g)&&g!=='_xp'?Math.min(v,(same?c.v:0)+3000):v;await r.set({id:u.id,v:o,k,q:k*1e7+o,t:TS});if(o===v)localStorage.setItem(key,sig)}catch(e){}};
+    try{const c=(await r.once('value')).val(),same=c&&c.k===k;if(same&&c.v>=v){localStorage.setItem(key,sig);return}const o=sumOf(g)&&g!=='_xp'?Math.min(v,(same?c.v:0)+3000):v;await r.set({id:u.id,v:o,k,q:k*1e7+o,t:TS});if(o===v)localStorage.setItem(key,sig)}catch(e){again=true}};
   const L=[put1('a','_xp',0,xp)];for(const k in S.g)if(RG.by(k)&&RG.by(k).sc)L.push(put1('a',k,0,S.g[k].v||0));
-  for(const[p,x,k]of[['w',S.w,wkK()],['s',S.s,ssK()]])if(x&&x.k===k)for(const g in x.g)L.push(put1(p+k%2,g,k,g==='_xp'?Math.min(x.g[g],xp):x.g[g]));await Promise.all(L);if(xp<S.xp)setTimeout(()=>pub(u,db).catch(()=>{}),23e3)}
+  for(const[p,x,k]of[['w',S.w,wkK()],['s',S.s,ssK()]])if(x&&x.k===k)for(const g in x.g)L.push(put1(p+k%2,g,k,g==='_xp'?Math.min(x.g[g],xp):x.g[g]));await Promise.all(L);if(again)again1(u,db,12e3);else pubN=0;if(xp<S.xp)setTimeout(()=>pub(u,db).catch(()=>{}),23e3)}
 /* ---- 인기 순위에 쓰는 플레이 횟수: 로그인한 사람만, 한 게임에 10분에 한 번 ---- */
 async function count(u){if(!HERE||!RG.by(HERE).sc)return;const k='arc-c:'+HERE;if(Date.now()-(+localStorage.getItem(k)||0)<6e5)return;localStorage.setItem(k,Date.now());const db=await PV.db(),TS=firebase.database.ServerValue.TIMESTAMP;
   try{await db.ref('arcp/'+u.uid).set({g:HERE,t:TS});await db.ref('stat/'+HERE).transaction(c=>{const w=wkK();c=c||{n:0,k:w,w:0};return{n:c.n+1,k:w,w:(c.k===w?c.w:0)+1,u:u.uid,t:TS}},undefined,false)}catch(e){}}
