@@ -3,7 +3,7 @@ import sys,os
 from PIL import Image
 I=sys.argv[1];O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','shots');os.makedirs(O,exist_ok=True)
 # 게임: 쓸 사진 번호(첫 장이 카드)
-P={'mirinae-raid':[1,3,2],'mirinae2':[1,3,2],'sullae-run':[1,2,3],'nyang-suspect':[1,3,2],'kkeutmal':[1,2,3],'noeul-racing':[1,2,3],'neon-ninja':[3,1,2],'ashen-crown':[1,2,3],'black-ward':[1,2,3],'backrooms':[1,2,3],'skybase':[1,2,3],'matevio':[1,2]}
+P={'stunt-bike':[1,2,3],'mirinae-raid':[1,3,2],'mirinae2':[1,3,2],'sullae-run':[1,2,3],'nyang-suspect':[1,3,2],'kkeutmal':[1,2,3],'noeul-racing':[1,2,3],'neon-ninja':[3,1,2],'ashen-crown':[1,2,3],'black-ward':[1,2,3],'backrooms':[1,2,3],'skybase':[1,2,3],'matevio':[1,2]}
 for g,l in P.items():
     for k,n in enumerate(l,1):
         f=os.path.join(I,f'{g}-{n}.png')
