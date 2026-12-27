@@ -39,8 +39,8 @@ function prog(a,S){const c=a.c,k=Object.keys(c)[0],n=c[k];let v=0;if(a.g)v=(S.g[
 
 /* ---- 알림: 게임을 가리지 않게 위쪽에 하나씩 ---- */
 const Q=[];let busy=false;function say(a,b){Q.push([a,b]);if(!busy)next()}
-function next(){const q=Q.shift();if(!q){busy=false;return}busy=true;const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);transition:transform .35s;z-index:2147483001;pointer-events:none;background:#141a2c;border:1px solid #ffcc4d;color:#fff;border-radius:12px;padding:9px 18px;font:14px/1.4 Pretendard,"Malgun Gothic",system-ui,sans-serif;text-align:center;max-width:88vw';
-  const x=document.createElement('b'),y=document.createElement('div');x.textContent=a1(q[0]);x.style.color='#ffcc4d';y.textContent=q[1];d.append(x,y);document.body.append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.style.transform='translate(-50%,0)'));setTimeout(()=>{d.style.transform='translate(-50%,-90px)';setTimeout(()=>{d.remove();next()},400)},3000)}
+function next(){const q=Q.shift();if(!q){busy=false;return}busy=true;const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);transition:transform .35s;z-index:2147483001;pointer-events:none;background:#14171b;border:0;box-shadow:0 8px 30px #0009;color:#fff;border-radius:6px;padding:9px 18px;font:14px/1.4 Pretendard,"Malgun Gothic",system-ui,sans-serif;text-align:center;max-width:88vw';
+  const x=document.createElement('b'),y=document.createElement('div');x.textContent=a1(q[0]);x.style.color='#a8d4f5';y.textContent=q[1];d.append(x,y);document.body.append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.style.transform='translate(-50%,0)'));setTimeout(()=>{d.style.transform='translate(-50%,-90px)';setTimeout(()=>{d.remove();next()},400)},3000)}
 const a1=s=>String(s);
 
 /* ---- 기록이 생기면 경험치·미션·업적을 한꺼번에 따진다 ---- */

@@ -21,6 +21,6 @@ https://jaycestart.github.io/riftarc/
 - `games.js` 게임 목록(소개, 조작법, 기기, 랭킹 점수, 업적). 게임을 더하면 여기에 한 칸 더하고 `shots/` 에 사진을 넣는다
 - `app.js` `app.css` 포털 화면. `#/g/게임` `#/rank` `#/talk` `#/me` `#/news` `#/mod`(관리자)
 - `arc.js` 레벨·업적·일일 미션·통계·랭킹·접속 상태. `account.js` 가 모든 게임에서 저절로 불러온다. 게임은 한 판이 끝날 때 `window.PV&&PV.play&&PV.play({w:이겼으면 1,v:점수})` 만 부른다
-- 사진: `node tools/capture.mjs <폴더> [게임,게임]` 으로 찍고 `python tools/pack.py <폴더>` 로 줄인다
+- 사진: `node tools/capture.mjs <폴더> [게임,게임]` 으로 찍고 `python tools/pack.py <폴더>` 로 줄인다. 첫 화면의 큰 사진은 `HERO=1` 로 한 번 더 찍어 `python tools/pack.py <폴더> <큰 사진 폴더>` 로 넣는다(`shots/<게임>-hero.webp`)
 - 서버 규칙: `python tools/rules.py` 가 `mirinae2/database.rules.json` 에 RIFTARC 규칙을 더한다. 게임을 더하면 이 파일의 `GAMES` 와 `SCORE` 에도 더한다. 랭킹은 규칙이 점수의 범위와 간격만 막으므로 상품을 걸지 않는다
 - `account.js` `arc.js` `games.js` `app.js` `app.css` 를 고치면 `?v=` 숫자를 올린다
