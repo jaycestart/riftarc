@@ -105,7 +105,7 @@ PV.beforeLogout(async()=>{if(!PV.user)return;if(has(get().p)||get().f)await flus
 addEventListener('visibilitychange',()=>{if(document.hidden&&has(get().p))flush().catch(()=>{})});addEventListener('storage',e=>{if(e.key===KEY)fire()});
 
 const A=PV.arc={view,level,missions,ach:ACH,prog,on:f=>{subs.push(f)},dayK,wkK,ssK,wkEnd,ssEnd,merge,flush,say,HERE,inv:[],sumOf,RK,
-  tour:(w=wkK())=>RK[(w*5+3)%RK.length],
+  tour:(w=wkK())=>{const L=RG.all.filter(g=>g.sc);let i=w*5+3;while(!RK.includes(L[i%L.length]))i++;return L[i%L.length]},
   fav(k){const S=view(),v=S.f[k]>0?-now():now();bump({f:{[k]:v}});fire();later();return v>0},
   hide(v){try{v?localStorage.setItem('arc-hide',1):localStorage.removeItem('arc-hide')}catch(e){}if(PV.user)online(PV.user).catch(()=>{})},hidden:()=>{try{return!!localStorage.getItem('arc-hide')}catch(e){return false}}};
 PV.play=play;for(const o of PV._pq||[])play(o);PV._pq=null;PV._arcOk&&PV._arcOk(A);

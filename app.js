@@ -7,7 +7,7 @@ const BAD=/(?<![다잠혹역즉])[시씨씹][.\-_*~!1]{0,3}[발벌팔](?![점역
 const mask=s=>String(s||'').replace(BAD,m=>'*'.repeat(m.length)).replace(PHONE,'(전화번호 가림)'),safe=s=>esc(mask(s));
 const ago=t=>{const d=Math.max(0,PV.now()-t)/6e4;return d<1?'방금':d<60?`${d|0}분 전`:d<1440?`${d/60|0}시간 전`:d<43200?`${d/1440|0}일 전`:new Date(t).toLocaleDateString('ko-KR')};
 const mins=m=>{m=Math.round(m||0);return m<60?`${m}분`:`${m/60|0}시간${m%60?` ${m%60}분`:''}`},left=t=>{const h=(t-PV.now())/36e5;return h>48?`${h/24|0}일 남음`:h>1?`${h|0}시간 남음`:'곧 끝나요'};
-const gt=k=>k==='_xp'?'통합':k==='all'?'전체':(RG.by(k)||{t:k}).t,shot=(k,n)=>`shots/${k}${n?'-'+n:''}.webp`;
+const gt=k=>k==='_xp'?'통합':k==='all'?'전체':(RG.all.find(g=>g.k===k)||{t:k}).t,shot=(k,n)=>`shots/${k}${n?'-'+n:''}.webp`;
 let A=null,run=0;const S=()=>A?A.view():{xp:0,g:{},a:{},f:{},h:{},d:null};
 /* ---- 서버에서 읽기: 규칙이 아직 없거나 끊기면 null ---- */
 const mem={};async function rd(p,q='',ms=20e3){const u=p+'.json'+(q?'?'+q:''),c=mem[u];if(c&&Date.now()-c.t<ms)return c.v;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),9000);try{const r=await fetch(DB+u,{signal:ac.signal});if(!r.ok)return null;const v=await r.json()||{};mem[u]={t:Date.now(),v};return v}catch(e){return null}finally{clearTimeout(t)}}
