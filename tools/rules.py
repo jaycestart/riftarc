@@ -6,7 +6,7 @@ ADM="(auth.token.email === 'raidmaster@mirinae-raid.game' || auth.token.email ==
 IN="auth != null";ME=IN+" && auth.uid === $uid"
 MINE="newData.child('id').isString() && auth.token.email === newData.child('id').val() + '@mirinae-raid.game'"
 NOBAN="!root.child('ban').child(auth.uid).exists()"
-GAMES='neon-ninja|ashen-crown|mirinae-raid|mirinae2|noeul-racing|skybase|sullae-run|nyang-suspect|kkeutmal|black-ward|backrooms|stunt-bike'
+GAMES='neon-ninja|ashen-crown|mirinae-raid|mirinae2|noeul-racing|skybase|sullae-run|nyang-suspect|kkeutmal|black-ward|backrooms|stunt-bike|hanjul'
 ISG=f"$g.matches(/^({GAMES}|matevio)$/)"
 def txt(f,n): return f"newData.child('{f}').isString() && newData.child('{f}').val().length >= 1 && newData.child('{f}').val().length <= {n}"
 WK="(now - 313200000 - (now - 313200000) % 604800000) / 604800000"
@@ -20,7 +20,7 @@ r['stat']={'.read':'true','$g':{'.write':IN+f" && {ISG} && newData.exists() && n
 # 랭킹: a 전체, w0·w1 주간(번갈아), s0·s1 시즌(번갈아). 지난 주와 지난 시즌은 다음다음 번에 덮일 때까지 남는다
 SLOT=f"(($p === 'a' && newData.child('k').val() === 0) || ($p === 'w0' && newData.child('k').val() === {WK} && newData.child('k').val() % 2 === 0) || ($p === 'w1' && newData.child('k').val() === {WK} && newData.child('k').val() % 2 === 1) || ($p === 's0' && newData.child('k').val() === {SS} && newData.child('k').val() % 2 === 0) || ($p === 's1' && newData.child('k').val() === {SS} && newData.child('k').val() % 2 === 1))"
 V="newData.child('v').val()";SAME="(data.child('k').val() === newData.child('k').val() ? data.child('v').val() : 0)"
-SCORE=f"(($g === '_xp' && {V} <= root.child('arc').child($uid).child('xp').val()) || ($g === 'kkeutmal' && {V} <= 500) || ($g === 'noeul-racing' && {V} <= 6000) || ($g === 'neon-ninja' && {V} <= 20000) || ($g === 'stunt-bike' && {V} <= 100000) || ($g.matches(/^(black-ward|backrooms)$/) && {V} <= 10000) || ($g.matches(/^(ashen-crown|mirinae-raid|mirinae2|skybase|sullae-run|nyang-suspect)$/) && {V} <= {SAME} + 3000 && {V} <= 9000000))"
+SCORE=f"(($g === '_xp' && {V} <= root.child('arc').child($uid).child('xp').val()) || ($g === 'kkeutmal' && {V} <= 500) || ($g === 'noeul-racing' && {V} <= 6000) || ($g === 'neon-ninja' && {V} <= 20000) || ($g === 'stunt-bike' && {V} <= 100000) || ($g.matches(/^(black-ward|backrooms|hanjul)$/) && {V} <= 10000) || ($g.matches(/^(ashen-crown|mirinae-raid|mirinae2|skybase|sullae-run|nyang-suspect)$/) && {V} <= {SAME} + 3000 && {V} <= 9000000))"
 r['rank']={'$p':{'$g':{'.read':'true','.indexOn':['q'],'$uid':{'.write':ME,'.validate':MINE+f" && newData.child('t').val() === now && newData.child('v').isNumber() && {V} >= 1 && newData.child('q').val() === newData.child('k').val() * 10000000 + {V} && {SLOT} && {SCORE} && {V} > {SAME} && (!data.exists() || now - data.child('t').val() >= 8000)"}}}}
 # 별점과 리뷰: 한 게임에 한 사람 하나. n 은 신고 수
 REP="newData.child('n').val() === data.child('n').val() + 1"
